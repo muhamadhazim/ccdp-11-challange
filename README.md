@@ -129,12 +129,14 @@ src/challenge01/
 | Concrete decorator mewarisi perilaku forwarding | `Susu extends TambahanMinuman`, `GulaAren extends TambahanMinuman` |
 | Client merangkai tambahan | `new GulaAren(new Susu(new KopiHitam()))` |
 
-### Urutan pembuatan class
-1. Buat kontrak `Minuman` agar komponen dan decorator punya tipe yang sama.
-2. Buat `KopiHitam` sebagai komponen dasar.
-3. Buat `TambahanMinuman` sebagai abstract wrapper yang menyimpan dan meneruskan panggilan ke `Minuman`.
-4. Buat `Susu` dan `GulaAren` sebagai decorator konkret yang menambahkan harga/deskripsi.
-5. Buat `KedaiClient` untuk menyusun wrapper dan menampilkan hasil.
+### Urutan pembuatan class sesuai relasi diagram
+Urutannya mengikuti dependency pada diagram: kontrak component → concrete component dan abstract decorator → concrete decorator → Client.
+
+1. `Minuman` — interface/component yang menjadi tipe bersama.
+2. `KopiHitam` — concrete component yang mengimplementasikan `Minuman`.
+3. `TambahanMinuman` — abstract decorator yang juga mengimplementasikan `Minuman` dan menyimpan component bertipe `Minuman`.
+4. `Susu`, lalu `GulaAren` — concrete decorator yang mewarisi `TambahanMinuman`.
+5. `KedaiClient` — Client terakhir; merangkai objek sesuai komposisi yang ditunjukkan diagram.
 
 **`src/challenge01/model/Minuman.java`**
 ```java
@@ -325,20 +327,14 @@ src/challenge02/
 | Operasi facade menyatukan langkah subsistem | `mulaiNonton()` dan `selesaiNonton()` memanggil operasi perangkat dengan urutan tetap |
 | Tiap subsystem punya tanggung jawab sendiri | Class `Lampu`, `Proyektor`, dan `Speaker` menyediakan operasi perangkat masing-masing |
 
-### Urutan pembuatan class
-1. Buat subsystem `Lampu`, `Proyektor`, dan `Speaker` beserta operasi masing-masing.
-2. Buat `BioskopRumah`; constructor membuat dan menyimpan ketiga subsystem, dua method facade menyusun langkahnya.
-3. Buat `PenontonClient` yang hanya menggunakan facade.
+### Urutan pembuatan class sesuai relasi diagram
+Urutannya mengikuti dependensi field facade pada diagram: subsystem yang disimpan → Facade → Client.
 
-**`src/challenge02/model/Lampu.java`**
-```java
-package challenge02.model;
-
-public class Lampu {
-    public void redupkan() { System.out.println("Lampu diredupkan"); }
-    public void terangkan() { System.out.println("Lampu diterangkan"); }
-}
-```
+1. `Proyektor` — subsystem yang menjadi field `proyektor` pada facade.
+2. `Speaker` — subsystem yang menjadi field `speaker` pada facade.
+3. `Lampu` — subsystem yang menjadi field `lampu` pada facade.
+4. `BioskopRumah` — Facade yang menyimpan ketiga subsystem dan menyediakan `mulaiNonton()`/`selesaiNonton()`.
+5. `PenontonClient` — Client terakhir; hanya membuat Facade dan memanggil operasinya.
 
 **`src/challenge02/model/Proyektor.java`**
 ```java
@@ -358,6 +354,16 @@ public class Speaker {
     public void nyalakan() { System.out.println("Speaker menyala"); }
     public void aturVolume(int level) { System.out.println("Volume speaker: " + level); }
     public void matikan() { System.out.println("Speaker mati"); }
+}
+```
+
+**`src/challenge02/model/Lampu.java`**
+```java
+package challenge02.model;
+
+public class Lampu {
+    public void redupkan() { System.out.println("Lampu diredupkan"); }
+    public void terangkan() { System.out.println("Lampu diterangkan"); }
 }
 ```
 
@@ -520,12 +526,15 @@ src/challenge04/
 | Adapter menerjemahkan panggilan target | `putar(file)` memanggil `muatVideo(file)` lalu `mainkanVideo()` |
 | Client bergantung pada kontrak target | `PemutarMedia pemutar = new PemutarFilm()` |
 
-### Urutan pembuatan class
-1. Buat target interface `PemutarMedia` dengan `putar(String file)`.
-2. Buat kontrak adaptee `MesinVideo` dan implementasi MP4 `MesinMp4`.
-3. Buat implementasi langsung target `PemutarAudio`.
-4. Buat adapter `PemutarFilm` yang mengimplementasikan target, menyimpan `MesinMp4`, dan menerjemahkan panggilan.
-5. Buat `MediaClient` untuk memanggil target interface.
+### Urutan pembuatan class sesuai relasi diagram
+Urutan mengikuti kedua cabang interface pada diagram terlebih dahulu, lalu adapter yang menghubungkannya, dan Client terakhir.
+
+1. `PemutarMedia` — target interface yang diminta Client.
+2. `PemutarAudio` — implementasi langsung target `PemutarMedia`.
+3. `MesinVideo` — kontrak adaptee yang menyediakan operasi pemuatan dan pemutaran video.
+4. `MesinMp4` — implementasi concrete adaptee dari `MesinVideo`.
+5. `PemutarFilm` — adapter; mengimplementasikan target dan menyimpan `MesinMp4`.
+6. `MediaClient` — Client terakhir; menggunakan `PemutarMedia` dan memilih `PemutarFilm`.
 
 **`src/challenge04/model/PemutarMedia.java`**
 ```java
@@ -533,6 +542,15 @@ package challenge04.model;
 
 public interface PemutarMedia {
     void putar(String file);
+}
+```
+
+**`src/challenge04/model/PemutarAudio.java`**
+```java
+package challenge04.model;
+
+public class PemutarAudio implements PemutarMedia {
+    public void putar(String file) { System.out.println("Memutar audio: " + file); }
 }
 ```
 
@@ -553,15 +571,6 @@ package challenge04.model;
 public class MesinMp4 implements MesinVideo {
     public void muatVideo(String file) { System.out.println("Memuat video MP4: " + file); }
     public void mainkanVideo() { System.out.println("Memainkan video MP4"); }
-}
-```
-
-**`src/challenge04/model/PemutarAudio.java`**
-```java
-package challenge04.model;
-
-public class PemutarAudio implements PemutarMedia {
-    public void putar(String file) { System.out.println("Memutar audio: " + file); }
 }
 ```
 
