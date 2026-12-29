@@ -2,11 +2,11 @@
 
 Folder ini menggabungkan tiga challenge pilihan agar perbedaan ketiga pattern dapat dipelajari berdampingan. Masing-masing contoh memakai satu `Client` yang dapat dijalankan.
 
-| Pattern | Challenge | Kelas pattern utama | Client |
-|---|---|---|---|
-| Facade | 02 — Bioskop Rumah | `BioskopRumah` | `PenontonClient` |
-| Object Adapter | 04 — Pemutar Media | `PemutarFilm` | `MediaClient` |
-| Decorator | 01 — Pesanan Minuman | `TambahanMinuman`, `Susu`, `GulaAren` | `KedaiClient` |
+| Pattern | Challenge | Kelas pattern utama | Client | Panduan |
+|---|---|---|---|---|
+| Facade | 02 — Bioskop Rumah | `BioskopRumah` | `PenontonClient` | [README Challenge 02](../challenge-02-bioskop-rumah/README.md) |
+| Object Adapter | 04 — Pemutar Media | `PemutarFilm` | `MediaClient` | [README Challenge 04](../challenge-04-pemutar-media/README.md) |
+| Decorator | 01 — Pesanan Minuman | `TambahanMinuman`, `Susu`, `GulaAren` | `KedaiClient` | [README Challenge 01](../challenge-01-pesanan-minuman/README.md) |
 
 Kode di folder ini merupakan salinan dari folder challenge asal. Package dan nama class dipertahankan supaya diagram dan implementasi tetap mudah dibandingkan. Tidak ada `Controller` atau `View` tambahan karena bukan bagian dari diagram. Untuk jawaban challenge pada folder asal, lihat [JAWABAN_CHALLENGE.md](../../JAWABAN_CHALLENGE.md). Sumber soal: [Challenge Design Pattern - Soal.pdf](../../Challenge%20Design%20Pattern%20-%20Soal.pdf).
 
